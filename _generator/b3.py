@@ -16,17 +16,16 @@ def practice():
     arts=''
     for i,(aid,name,sit,words,items) in enumerate(AREAS):
         arts+=f'''<article class="area" id="{aid}" data-r><div class="area-gate" aria-hidden="true"><span class="ag-n">{ROMAN[i]}</span>{icon(aid)}</div>
-<div class="area-body">{kicker("PATH "+ROMAN[i])}<h2>{name}</h2><p class="area-sit">Sounds like: “{sit}”</p>
-<blockquote class="area-q"><p>{words}</p><footer>From their website</footer></blockquote>
-<h3 class="area-lh">Listed under this area</h3><ul class="area-list">{''.join(f"<li>{x}</li>" for x in items)}</ul>
-<div class="ctas">{btn_call('sm','Call about this')}<a class="btn ghost sm mail" href="{mailto(name)}">Ask for a call back</a></div></div></article>'''
+<div class="area-body">{kicker("PATH "+ROMAN[i])}<h2><a class="area-h" href="{SLUG[aid]}">{name}</a></h2><p class="area-sit">Sounds like: “{sit}”</p>
+<blockquote class="area-q"><p>{words}</p></blockquote>
+<h3 class="area-lh">This includes</h3><ul class="area-list">{''.join(f"<li>{x}</li>" for x in items)}</ul>
+<div class="ctas"><a class="btn sm" href="{SLUG[aid]}">Explore {name} ›</a>{btn_call('sm ghost','Call about this')}</div></div></article>'''
     sr='Practice areas at Poucher Law: elder law and long term care planning, estate planning, Medicaid planning, probate and guardianship, VA benefits planning, real estate, and Social Security disability.'
     frame=gateframe([('gate-arch','The office’s arched gate on Riverside Avenue with its painted sign','SEVEN PATHS · ONE FRONT GATE')],hero=True,label='The office gate')
     return head('practice-areas.html',f'Practice Areas | Elder Law, Estate Planning, Medicaid, Probate | {SHORT}',
-      f'Practice areas listed by {NAME}, Jacksonville: elder law and long term care planning, estate planning, Medicaid planning, probate and guardianship, VA benefits planning, real estate and Social Security disability.',
+      f'Practice areas at {NAME}, Jacksonville: elder law and long term care planning, estate planning, Medicaid planning, probate and guardianship, VA benefits planning, real estate and Social Security disability.',
       crumbs=[('','Home'),('practice-areas.html','Practice Areas')])+header('practice-areas.html')+phero('practice-areas.html','PRACTICE AREAS','Seven paths, <em>one front gate.</em>',sr,LEAD,frame,'Practice Areas')+f'''
 <section class="sec"><div class="wrap"><div class="roster" data-r><p class="rlab">Jump to a path</p>{roster}</div>
-<p class="note-box" data-r><b>Please call to confirm.</b> These are the practice areas exactly as the office’s own website lists them. The descriptions are general information, not legal advice. Every situation is different, so call {PHONE} to confirm the office handles yours.</p>
 <div class="areas">{arts}</div></div></section>
 {cta_band("Not sure which path is yours? Call and ask.","A short phone call is the quickest way to find out where your question fits.")}</main>'''+footer()
 def veterans():

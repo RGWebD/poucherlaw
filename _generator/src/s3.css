@@ -189,7 +189,7 @@
  .map iframe{height:340px}
  .gf-sign{font-size:clamp(7px,2.3vw,11px);padding:4px 8px}
  .shingle{display:block}
- .phero .gf{width:min(290px,76vw)}.phero{padding-top:18px}.phero .gf-plank{margin-top:18px}
+ .phero .gf{width:min(260px,68vw)}.phero{padding-top:18px}.phero .gf-plank{margin-top:18px}
  .intro .in-sign{font-size:clamp(9px,3vw,13px)}
  .plank{font-size:.6rem;letter-spacing:.1em}.plank span{padding:8px 10px 7px}.plank span::before,.plank span::after{display:none}
  .tb-hours{font-size:.74rem}
@@ -200,4 +200,4 @@
  .js [data-r],.js .hero .h1v .w{opacity:1!important;transform:none!important;filter:none!important}
  .br-track>div{transform:none}
 }
-@media print{.topbar,.nav,.mbar,.demo,.meter,.foot,.cta,.phero,.sec:not(#list){display:none!important}#list{display:block!important}}
+@media print{.topbar,.nav,.mbar,.demo,.meter,.foot,.cta,.phero,.sec:not(.ck-sec),.ck-foot .ctas,.ck-sec .ctas{display:none!important}.ck-sec{display:block!important}}

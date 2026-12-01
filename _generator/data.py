@@ -61,4 +61,5 @@ STORY=[
  'This experience convinced me to begin focusing my law practice on estate planning and elder law, probate and guardianships to help keep others from going through the same misery that my friend suffered through.',
 ]
 GOAL='I am here to assist individuals with moving into their retirement years with financial certainty and the dignity of self determination.'
-PAGES=[('index.html','Home'),('practice-areas.html','Practice Areas'),('veterans.html','Veterans'),('the-office.html','The Office'),('visit.html','Visit')]
+PAGES=[('index.html','Home'),('practice-areas.html','Practice Areas'),('va-benefits.html','Veterans'),('the-office.html','The Office'),('visit.html','Visit')]
+SLUG={'elder':'elder-law.html','estate':'estate-planning.html','medicaid':'medicaid-planning.html','probate':'probate-guardianship.html','va':'va-benefits.html','realestate':'real-estate.html','ssd':'social-security-disability.html'}

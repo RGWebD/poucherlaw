@@ -7,10 +7,10 @@
 - Email: admin@poucherlaw.com
 - Hours: Monday–Thursday 9 AM–5 PM; closed Friday, Saturday and Sunday
 - Google rating: 4.4 from 20 reviews (https://g.page/r/Ca5BECTfQa32EAE)
-- The Florida Bar: Allen Louis Poucher Jr., Bar #308617, member in good standing, eligible to practice, admitted October 31, 1980 (https://www.floridabar.org/directories/find-mbr/profile/?num=308617, checked 2026-11-30)
-- Initial consultation: their website says "at no cost to you" (call to confirm)
+- The Florida Bar: Allen Louis Poucher Jr., Bar #308617, member in good standing, eligible to practice, admitted October 31, 1980 (https://www.floridabar.org/directories/find-mbr/profile/?num=308617)
+- Initial consultation: at no cost
 
-## Practice areas (as listed on their website)
+## Practice areas
 - Elder Law & Long Term Care Planning: Elder Law Documents, Long Term Care Planning and Guidance, Estate Planning, Medicaid Planning and Qualifications, Veteran Benefits and Qualifications
 - Estate Planning: Early Estate Planning, Transitional Estate Planning, Wills, Trusts, Advanced Directives and Comprehensive Estate Planning, Special Needs and Disabilities Trusts
 - Medicaid Planning: Medicaid Planning and Qualifications, Medicaid Application and Appeals (fair hearing)
@@ -21,9 +21,15 @@
 
 ## Pages
 - [Home](https://rgwebd.github.io/poucherlaw/): overview, situation finder, how a first visit goes
-- [Practice Areas](https://rgwebd.github.io/poucherlaw/practice-areas.html): each listed area with the office's own description
-- [Veterans](https://rgwebd.github.io/poucherlaw/veterans.html): VA benefits planning for veterans, surviving spouses and families
+- [Practice Areas](https://rgwebd.github.io/poucherlaw/practice-areas.html): all seven practice areas
+- [Elder Law & Long Term Care Planning](https://rgwebd.github.io/poucherlaw/elder-law.html): who it helps, common situations, typical process, documents to gather, FAQs (general information)
+- [Estate Planning](https://rgwebd.github.io/poucherlaw/estate-planning.html): who it helps, common situations, typical process, documents to gather, FAQs (general information)
+- [Medicaid Planning](https://rgwebd.github.io/poucherlaw/medicaid-planning.html): who it helps, common situations, typical process, documents to gather, FAQs (general information)
+- [Probate & Guardianship](https://rgwebd.github.io/poucherlaw/probate-guardianship.html): who it helps, common situations, typical process, documents to gather, FAQs (general information)
+- [VA Benefits Planning](https://rgwebd.github.io/poucherlaw/va-benefits.html): who it helps, common situations, typical process, documents to gather, FAQs (general information)
+- [Real Estate](https://rgwebd.github.io/poucherlaw/real-estate.html): who it helps, common situations, typical process, documents to gather, FAQs (general information)
+- [Social Security Disability](https://rgwebd.github.io/poucherlaw/social-security-disability.html): who it helps, common situations, typical process, documents to gather, FAQs (general information)
 - [The Office](https://rgwebd.github.io/poucherlaw/the-office.html): Allen L. Poucher, Jr., why he chose elder law, Florida Bar record
 - [Visit](https://rgwebd.github.io/poucherlaw/visit.html): hours, map, directions, planning checklist, FAQ
 
-This is a design preview by RGWebD. General information only, not legal advice.
+General information only, not legal advice. Reading this site does not create an attorney-client relationship.

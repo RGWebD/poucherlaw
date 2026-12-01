@@ -3,6 +3,7 @@ from b1 import *
 from b2 import home
 from b3 import practice, veterans
 from b4 import office, visit, notfound, llms
+from b5 import area_page, redirect, P
 OUT='/workspace/poucherlaw-gen/site'
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT+'/assets/brand'); os.makedirs(OUT+'/assets/img')
@@ -11,13 +12,15 @@ for f in glob.glob('assets/img/*'): shutil.copy(f,OUT+'/assets/img/')
 shutil.copy('assets/og.png',OUT+'/assets/og.png')
 open(OUT+'/assets/styles.css','w').write(''.join(open(f).read() for f in sorted(glob.glob('src/s*.css'))))
 shutil.copy('src/script.js',OUT+'/assets/script.js')
-for n,fn in [('index.html',home),('practice-areas.html',practice),('veterans.html',veterans),('the-office.html',office),('visit.html',visit),('404.html',notfound)]:
+for p in P: open(f"{OUT}/{p['slug']}",'w').write(area_page(p))
+open(OUT+'/veterans.html','w').write(redirect())
+for n,fn in [('index.html',home),('practice-areas.html',practice),('the-office.html',office),('visit.html',visit),('404.html',notfound)]:
     open(f'{OUT}/{n}','w').write(fn())
 open(OUT+'/llms.txt','w').write(llms())
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>2026-11-30</lastmod></url>' for p in ['','practice-areas.html','veterans.html','the-office.html','visit.html'])+'</urlset>\n')
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>2026-11-30</lastmod></url>' for p in ['','practice-areas.html']+[x['slug'] for x in P]+['the-office.html','visit.html'])+'</urlset>\n')
 open(OUT+'/.nojekyll','w').write('')
 g=OUT+'/_generator'; os.makedirs(g+'/src')
-for f in ['data.py','b1.py','b2.py','b3.py','b4.py','build.py','logo.py','og.py']: shutil.copy(f,g)
+for f in ['data.py','areas.py','art.py','b1.py','b2.py','b3.py','b4.py','b5.py','build.py','logo.py','og.py']: shutil.copy(f,g)
 for f in glob.glob('src/*'): shutil.copy(f,g+'/src/')
 print('built')

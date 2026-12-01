@@ -2,8 +2,21 @@ import json, html as H
 from data import *
 E_=H.escape
 FONTS='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=DM+Serif+Display:ital@0;1&display=swap'
-def nav_links(cur):
-    return ''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{n}</a>' for h,n in PAGES)
+AREA_PAGES=set(SLUG.values())
+def nav_links(cur,mobile=False):
+    out=''
+    for h,n in PAGES:
+        if h=='practice-areas.html':
+            on=cur==h or (cur in AREA_PAGES and cur!='va-benefits.html')
+            subs=''.join(f'<a href="{SLUG[a[0]]}"{" aria-current=page" if SLUG[a[0]]==cur else ""}>{a[1]}</a>' for a in AREAS)
+            if mobile:
+                ex='true' if on else 'false'
+                out+=f'<div class="mrow"><a href="{h}"{" aria-current=page" if cur==h else ""}>{n}</a><button type="button" class="msub-btn" aria-expanded="{ex}" aria-controls="msub" aria-label="Show practice area pages"><span aria-hidden="true">▾</span></button></div><div class="msub" id="msub"{"" if on else " hidden"}>{subs}</div>'
+            else:
+                out+=f'<div class="dd{" on" if on else ""}"><a class="dd-top" href="{h}"{" aria-current=page" if cur==h else ""}>{n}</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddm" aria-label="Show practice area pages"><span aria-hidden="true">▾</span></button><div class="dd-menu" id="ddm" role="group" aria-label="Practice area pages"><a class="dd-all" href="{h}">All seven practice areas ›</a>{subs}</div></div>'
+        else:
+            out+=f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{n}</a>'
+    return out
 def ld_firm():
     return {"@type":"LegalService","@id":BASE+"#firm","name":NAME,"alternateName":[SHORT,"Allen L. Poucher, Jr., P.A."],
       "url":BASE,"telephone":"+1-904-389-2200","email":EMAIL,"image":BASE+"assets/img/gate-arch.webp","logo":BASE+"assets/brand/logo-horizontal.png",
@@ -48,7 +61,7 @@ def header(cur):
 <header class="nav"><div class="wrap nav-in"><a class="brand" href="index.html" aria-label="{SHORT} home"><img src="assets/brand/logo-horizontal.svg" alt="{SHORT}: Allen L. Poucher, Jr., P.A., Attorney &amp; Counselor at Law" width="560" height="160"></a>
 <nav class="links" aria-label="Main">{nav_links(cur)}</nav>
 <div class="nav-cta">{btn_call('sm','Call')}<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button></div></div>
-<nav id="mnav" class="mnav" hidden aria-label="Mobile">{nav_links(cur)}<div class="mnav-cta">{btn_call()}{btn_dir()}</div></nav></header>'''
+<nav id="mnav" class="mnav" hidden aria-label="Mobile">{nav_links(cur,True)}<div class="mnav-cta">{btn_call()}{btn_dir()}</div></nav></header>'''
 def stars(v=RATING,cls=''):
     pct=float(v)/5*100
     return f'<span class="stars {cls}" role="img" aria-label="{v} out of 5 stars"><span class="st-bg">★★★★★</span><span class="st-fg" style="width:{pct:.0f}%">★★★★★</span></span>'
@@ -62,7 +75,12 @@ def sec_h(k,title,sub='',cls=''):
 SLIDES=[('gate-arch','The white gate at 2257 Riverside Avenue, with the sign “Law Office of Allen L. Poucher, Jr. PA” over the arched entry','THE WHITE GATE · 2257 RIVERSIDE AVE'),
         ('gate-drive','The office gate from the shell drive, between stucco pillars under the live oaks','UNDER THE LIVE OAKS · RIVERSIDE'),
         ('memorial-park','Memorial Park and the St. Johns River, down Riverside Avenue from the office','MEMORIAL PARK · ST. JOHNS RIVER')]
-def gateframe(slides=SLIDES,sign='2257 RIVERSIDE AVE',hero=True,label='Photos of the office'):
+def gateframe(slides=SLIDES,sign='2257 RIVERSIDE AVE',hero=True,label='Photos of the office',art=None):
+    if art:
+        return f'''<figure class="gf" aria-label="{label}"><div class="gf-stage"><svg class="gf-roof" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 23 L50 1.5 L99 23"/></svg><span class="gf-pil l" aria-hidden="true"></span><span class="gf-pil r" aria-hidden="true"></span>
+<div class="gf-body"><span class="gf-sign" aria-hidden="true">{sign}</span><span class="gf-rail l" aria-hidden="true"></span><span class="gf-rail r" aria-hidden="true"></span>
+<div class="gf-arch art">{art}<canvas class="dapple" aria-hidden="true"></canvas></div></div><span class="gf-ground" aria-hidden="true"></span></div>
+<figcaption class="gf-plank"><span class="gf-chain" aria-hidden="true"></span><span class="gf-cap">{slides}</span></figcaption></figure>'''
     imgs=''
     for i,(f,alt,cap) in enumerate(slides):
         src=f'assets/img/{f}.webp'
@@ -75,11 +93,11 @@ def gateframe(slides=SLIDES,sign='2257 RIVERSIDE AVE',hero=True,label='Photos of
 <div class="gf-body"><span class="gf-sign" aria-hidden="true">{sign}</span><span class="gf-rail l" aria-hidden="true"></span><span class="gf-rail r" aria-hidden="true"></span>
 <div class="gf-arch">{imgs}<canvas class="dapple" aria-hidden="true"></canvas></div></div><span class="gf-ground" aria-hidden="true"></span></div>
 <figcaption class="gf-plank"><span class="gf-chain" aria-hidden="true"></span><span class="gf-cap" aria-live="polite">{slides[0][2]}</span></figcaption>{ctrl}</figure>'''
-def phero(page,plank,h1_html,sr,lead,frame,crumb):
+def phero(page,plank,h1_html,sr,lead,frame,crumb,mid=None,extra=''):
     return f'''<main id="main"><section class="phero"><div class="wrap phero-in"><div class="ph-copy">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">{crumb}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> {f'<a href="{mid[0]}">{mid[1]}</a> <span aria-hidden="true">›</span> ' if mid else ''}<span aria-current="page">{crumb}</span></nav>
 {kicker(plank)}<h1><span class="sr">{sr}</span><span aria-hidden="true">{h1_html}</span></h1><p class="lead">{lead}</p>
-<div class="ctas">{btn_call()}{btn_dir()}</div></div><div class="ph-prop" data-r>{frame}</div></div></section>'''
+<div class="ctas">{btn_call()}{btn_dir()}</div>{extra}</div><div class="ph-prop" data-r>{frame}</div></div></section>'''
 DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
 def lanterns():
     out=''
@@ -101,14 +119,13 @@ DISC=f'''<div class="disc"><p><strong>Attorney advertising.</strong> The hiring 
 <p>This website is general information only and is not legal advice. Reading it, calling, or emailing the office does not create an attorney–client relationship. Please don’t send confidential information by email or through this website. Past results do not predict future outcomes, and every situation is different.</p>
 <p>Responsible attorney: Allen L. Poucher, Jr., {NAME}, {ADDR}. Florida Bar member profile: <a href="{BAR_URL}" target="_blank" rel="noopener">The Florida Bar #308617</a>.</p></div>'''
 def footer():
-    pages=''.join(f'<li><a href="{h}">{n}</a></li>' for h,n in PAGES)
-    areas=''.join(f'<li><a href="practice-areas.html#{a[0]}">{a[1]}</a></li>' for a in AREAS)
+    pages=''.join(f'<li><a href="{h}">{n}</a></li>' for h,n in PAGES if h!='va-benefits.html')
+    areas=''.join(f'<li><a href="{SLUG[a[0]]}">{a[1]}</a></li>' for a in AREAS)
     return f'''<footer class="foot"><div class="foot-boards" aria-hidden="true"></div><div class="wrap foot-in">
 <div class="fcol fbrand"><img src="assets/brand/logo-stacked-light.svg" alt="{SHORT}" width="300" height="180" loading="lazy"><p>{NAME}<br>{STREET}<br>{CITY}, {REGION} {ZIP}</p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div class="fcol"><h3>Pages</h3><ul>{pages}</ul></div>
 <div class="fcol"><h3>Practice areas</h3><ul>{areas}</ul></div>
 <div class="fcol"><h3>Office hours</h3><ul class="fh">{''.join(f"<li><span>{d}</span><span>{h}</span></li>" for d,h in HOURS)}</ul><p class="egg-hint">Psst: type <kbd>GATE</kbd> anywhere.</p></div></div>
-<div class="wrap">{DISC}<p class="copy">© 2026 {NAME}. Demo site, photos from the office’s Google listing. <a href="https://rgwebd.github.io/" target="_blank" rel="noopener">Design preview by RGWebD</a>.</p></div></footer>
+<div class="wrap">{DISC}<p class="copy">© 2026 {NAME}. All rights reserved. <a href="https://rgwebd.github.io/" target="_blank" rel="noopener">Website by RGWebD</a>.</p></div></footer>
 <div class="mbar" aria-label="Quick contact">{btn_call('','Call '+PHONE)}<a class="btn dir" href="{MAPS}" target="_blank" rel="noopener" aria-label="Directions">{PIN_ICO}</a></div>
-<p class="demo" role="note">Design preview by RGWebD <button type="button" aria-label="Dismiss preview note">×</button></p>
 <script>window.PL_HOURS={HOURS_JS}</script><script src="assets/script.js" defer></script></body></html>'''

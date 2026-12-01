@@ -10,21 +10,21 @@ def office():
       crumbs=[('','Home'),('the-office.html','The Office')])+header('the-office.html')+phero('the-office.html','THE OFFICE','Meet Allen, <em>and the gate on Riverside.</em>',sr,
       f'“{GOAL}” <span class="chip">Allen L. Poucher, Jr.</span>',frame,'The Office')+f'''
 <section class="sec"><div class="wrap story-grid"><div data-r>{kicker("WHY ELDER LAW")}<h2>A friend’s story, and a practice’s focus</h2>
-<blockquote class="story"><p>{STORY[0]}</p><p>Then, the evening after an operation, he suffered a stroke … Because he had no Advance Directives and no identification of a pre-need guardian, there were no instructions explaining his desires to the medical staff…</p><p>{STORY[1]}</p><footer>Allen L. Poucher, Jr., from his website</footer></blockquote></div>
+<blockquote class="story"><p>{STORY[0]}</p><p>Then, the evening after an operation, he suffered a stroke … Because he had no Advance Directives and no identification of a pre-need guardian, there were no instructions explaining his desires to the medical staff…</p><p>{STORY[1]}</p><footer>Allen L. Poucher, Jr.</footer></blockquote></div>
 <aside class="barcard" data-r aria-labelledby="bar-h"><div class="bc-seal" aria-hidden="true"><img src="assets/brand/emblem.svg" alt="" width="80" height="80"></div><h2 id="bar-h" class="bc-h">The Florida Bar record</h2>
-<p class="bc-sub">Allen Louis Poucher Jr. · checked on The Florida Bar’s public member directory, November 30, 2026</p><dl>{barrows}</dl>
+<p class="bc-sub">Allen Louis Poucher Jr. · a member of The Florida Bar since 1980</p><dl>{barrows}</dl>
 <a class="more" href="{BAR_URL}" target="_blank" rel="noopener">See the member profile on floridabar.org ›</a></aside></div></section>
 <section class="sec quiet"><div class="wrap two">
-<div data-r>{kicker("EDUCATION")}<h2>Where Allen studied</h2><ul class="plain"><li><b>Juris Doctor</b>, University of Florida, Gainesville</li><li><b>Bachelor of Science</b>, University of Southern California, Los Angeles</li></ul><p class="src">From his website; law school confirmed by The Florida Bar.</p></div>
-<div data-r>{kicker("THE TEAM")}<h2>Who you’ll talk to</h2><p><b>Allen L. Poucher, Jr.</b>, Attorney &amp; Counselor at Law, is the responsible attorney for this office.</p><p>His website also introduces paralegal <b>Elizabeth A. Schlossberg</b> (“Call me Liz!”). Call the office to see who will help with your matter.</p></div></div></section>
+<div data-r>{kicker("EDUCATION")}<h2>Where Allen studied</h2><ul class="plain"><li><b>Juris Doctor</b>, University of Florida, Gainesville</li><li><b>Bachelor of Science</b>, University of Southern California, Los Angeles</li></ul></div>
+<div data-r>{kicker("THE TEAM")}<h2>Who you’ll talk to</h2><p><b>Allen L. Poucher, Jr.</b>, Attorney &amp; Counselor at Law, is the responsible attorney for this office.</p><p>Working alongside him is paralegal <b>Elizabeth A. Schlossberg</b>. “Call me Liz!”</p></div></div></section>
 <section class="sec"><div class="wrap">{sec_h("ORGANIZING YOUR PLAN","Allen’s advice: write it all down","“Part of my role as an elder law attorney is to help families organize their estate and long term care planning.”")}
 <p class="center" data-r><a class="btn ghost" href="visit.html#list">Start your list ›</a></p></div></section>
 {cta_band("Come meet Allen at the gate.","Call to schedule your initial consultation, Monday to Thursday, 9 to 5.")}</main>'''+footer()
-FAQ=[('Is the office open on Fridays?','No. The office is open Monday to Thursday, 9 AM to 5 PM, and closed Friday through Sunday. Their website notes: “our law practice is closed on Fridays.”'),
-     ('Is the first consultation free?','Their website says to call “to schedule your initial consultation … at no cost to you.” Please confirm when you call.'),
+FAQ=[('Is the office open on Fridays?','No. The office is open Monday to Thursday, 9 AM to 5 PM, and closed Friday through Sunday.'),
+     ('Is the first consultation free?','Yes. Call (904) 389-2200 to schedule your initial consultation, at no cost to you.'),
      ('Where is the office?','2257 Riverside Ave, Jacksonville, FL 32204, in the Riverside neighborhood. Look for the white gate with the sign “Law Office of Allen L. Poucher, Jr. PA.”'),
      ('Can I email the details of my situation?','Please don’t send confidential information by email or through this website. Call (904) 389-2200, or email admin@poucherlaw.com only to ask for a call back.'),
-     ('What practice areas does the office list?','Elder law and long term care planning, estate planning, Medicaid planning, probate and guardianship, VA benefits planning, real estate, and Social Security disability. Call to confirm the office handles your matter.')]
+     ('What does the office help with?','Elder law and long term care planning, estate planning, Medicaid planning, probate and guardianship, VA benefits planning, real estate, and Social Security disability. Each has its own page on this site.')]
 def visit():
     faq_ld={"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
     faq=''.join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)
@@ -38,18 +38,18 @@ def visit():
       crumbs=[('','Home'),('visit.html','Visit')])+header('visit.html')+phero('visit.html','VISIT THE OFFICE','See you <em>at the white gate.</em>',sr,
       f'{ADDR}, in Riverside. Open Monday to Thursday, 9 AM to 5 PM. Closed Friday through Sunday.',frame,'Visit')+f'''
 <section class="sec"><div class="wrap visit-grid"><div class="find" data-r>{kicker("FIND THE WHITE GATE")}<h2>What you’ll see when you arrive</h2>
-<div class="hsframe"><img src="assets/img/gate-drive.webp" alt="The office’s white gate on Riverside Avenue, seen from the shell drive" loading="lazy" width="1400" height="1867">{hs}</div><p class="src">Photo from the office’s Google listing.</p></div>
+<div class="hsframe"><img src="assets/img/gate-drive.webp" alt="The office’s white gate on Riverside Avenue, seen from the shell drive" loading="lazy" width="1400" height="1867">{hs}</div></div>
 <div class="contact-card" data-r>{kicker("CALL, WRITE OR VISIT")}<h2>Reach the office</h2>
 <p class="big-phone"><a href="tel:{TEL}">{PHONE}</a></p><p class="addr">{NAME}<br>{ADDR}</p>
 <div class="ctas col">{btn_call('xl')}{btn_dir()}<a class="btn ghost mail" href="{mailto('an initial consultation')}">Email for a call back</a></div>
 <p class="fine">Email: <a href="mailto:{EMAIL}">{EMAIL}</a>. Please don’t send confidential details by email.</p>
 <h3 class="hh">Office hours</h3><p class="status-line"><span class="dot"></span><span data-status-long>Mon–Thu, 9 AM–5 PM</span></p>{lanterns()}
-<p class="fine">Hours from their Google listing and website. Call ahead if you need help getting from the drive to the door.</p></div></div></section>
+<p class="fine">Call ahead if you need help getting from the drive to the door.</p></div></div></section>
 <section class="sec map-sec"><div class="wrap"><div class="map" data-r><iframe title="Map: {NAME}, {ADDR}" src="{EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
-<section class="sec quiet" id="list"><div class="wrap list-grid"><div data-r>{kicker("BRING YOUR LIST")}<h2>Start your list before you come</h2>
-<p>Allen’s advice, from his website: “I urge everyone to write down their benefits policies and the purposes of each, whether it is private or government based.” Tick off what you’ve gathered. Your list stays on this device only; nothing is sent anywhere.</p>
-<p class="ck-count" aria-live="polite"><b data-ckn>0</b> of {len(CHECK)} gathered</p><div class="ctas"><button type="button" class="btn ghost" data-print>Print my list</button><button type="button" class="btn ghost" data-ckclear>Clear</button></div></div>
-<div class="notepad" data-r><ul class="checks">{checks}</ul></div></div></section>
+<section class="sec quiet ck-sec" id="list"><div class="wrap list-grid"><div data-r>{kicker("BRING YOUR LIST")}<h2>Start your list before you come</h2>
+<p>Allen’s advice: “I urge everyone to write down their benefits policies and the purposes of each, whether it is private or government based.” Tick off what you’ve gathered. Your list stays on this device only; nothing is sent anywhere.</p>
+</div>
+<div class="notepad cklist" data-key="visit" data-r><ul class="checks">{checks}</ul><div class="ck-foot"><p class="ck-count" aria-live="polite"><b data-ckn>0</b> of {len(CHECK)} gathered</p><div class="ctas"><button type="button" class="btn ghost sm" data-print>Print my list</button><button type="button" class="btn ghost sm" data-ckclear>Clear</button></div></div></div></div></section>
 <section class="sec"><div class="wrap narrow">{sec_h("QUESTIONS AT THE GATE","Before you visit")}{faq}</div></section>
 {cta_band("See you at the white gate.","Call first to schedule. The office is closed Fridays.")}</main>'''+footer()
 def notfound():
@@ -71,18 +71,18 @@ def llms():
 - Email: {EMAIL}
 - Hours: Monday–Thursday 9 AM–5 PM; closed Friday, Saturday and Sunday
 - Google rating: {RATING} from {REVIEWS} reviews ({GOOGLE})
-- The Florida Bar: Allen Louis Poucher Jr., Bar #308617, member in good standing, eligible to practice, admitted October 31, 1980 ({BAR_URL}, checked 2026-11-30)
-- Initial consultation: their website says "at no cost to you" (call to confirm)
+- The Florida Bar: Allen Louis Poucher Jr., Bar #308617, member in good standing, eligible to practice, admitted October 31, 1980 ({BAR_URL})
+- Initial consultation: at no cost
 
-## Practice areas (as listed on their website)
+## Practice areas
 {areas}
 
 ## Pages
 - [Home]({BASE}): overview, situation finder, how a first visit goes
-- [Practice Areas]({BASE}practice-areas.html): each listed area with the office's own description
-- [Veterans]({BASE}veterans.html): VA benefits planning for veterans, surviving spouses and families
+- [Practice Areas]({BASE}practice-areas.html): all seven practice areas
+''' + '\n'.join(f'- [{p["name"]}]({BASE}{p["slug"]}): who it helps, common situations, typical process, documents to gather, FAQs (general information)' for p in __import__('areas').P) + f'''
 - [The Office]({BASE}the-office.html): Allen L. Poucher, Jr., why he chose elder law, Florida Bar record
 - [Visit]({BASE}visit.html): hours, map, directions, planning checklist, FAQ
 
-This is a design preview by RGWebD. General information only, not legal advice.
+General information only, not legal advice. Reading this site does not create an attorney-client relationship.
 '''
