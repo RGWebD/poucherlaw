@@ -1,0 +1,29 @@
+# Poucher Law (The Law Office of Allen L. Poucher, Jr., P.A.)
+
+> Elder law, estate planning, Medicaid planning, probate and guardianship, VA benefits planning, real estate and Social Security disability law office in the Riverside neighborhood of Jacksonville, Florida. Responsible attorney: Allen L. Poucher, Jr.
+
+- Address: 2257 Riverside Ave, Jacksonville, FL 32204 (white gated entrance on Riverside Avenue)
+- Phone: (904) 389-2200
+- Email: admin@poucherlaw.com
+- Hours: Monday–Thursday 9 AM–5 PM; closed Friday, Saturday and Sunday
+- Google rating: 4.4 from 20 reviews (https://g.page/r/Ca5BECTfQa32EAE)
+- The Florida Bar: Allen Louis Poucher Jr., Bar #308617, member in good standing, eligible to practice, admitted October 31, 1980 (https://www.floridabar.org/directories/find-mbr/profile/?num=308617, checked 2026-11-30)
+- Initial consultation: their website says "at no cost to you" (call to confirm)
+
+## Practice areas (as listed on their website)
+- Elder Law & Long Term Care Planning: Elder Law Documents, Long Term Care Planning and Guidance, Estate Planning, Medicaid Planning and Qualifications, Veteran Benefits and Qualifications
+- Estate Planning: Early Estate Planning, Transitional Estate Planning, Wills, Trusts, Advanced Directives and Comprehensive Estate Planning, Special Needs and Disabilities Trusts
+- Medicaid Planning: Medicaid Planning and Qualifications, Medicaid Application and Appeals (fair hearing)
+- Probate & Guardianship: Probate of Estates, Guardianship and Disabilities
+- VA Benefits Planning: Veteran Benefits and Qualifications, Veterans Benefits Appeals
+- Real Estate: Real Estate Litigation and Clearing of Title, Eminent Domain, Investor Representation
+- Social Security Disability: Social Security Disability
+
+## Pages
+- [Home](https://rgwebd.github.io/poucherlaw/): overview, situation finder, how a first visit goes
+- [Practice Areas](https://rgwebd.github.io/poucherlaw/practice-areas.html): each listed area with the office's own description
+- [Veterans](https://rgwebd.github.io/poucherlaw/veterans.html): VA benefits planning for veterans, surviving spouses and families
+- [The Office](https://rgwebd.github.io/poucherlaw/the-office.html): Allen L. Poucher, Jr., why he chose elder law, Florida Bar record
+- [Visit](https://rgwebd.github.io/poucherlaw/visit.html): hours, map, directions, planning checklist, FAQ
+
+This is a design preview by RGWebD. General information only, not legal advice.
