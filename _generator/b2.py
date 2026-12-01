@@ -47,7 +47,7 @@ def home():
     return head('index.html',f'{SHORT} | Elder Law, Estate & Medicaid Planning in Riverside, Jacksonville FL',
       f'{NAME} in Riverside, Jacksonville: elder law, estate planning, Medicaid planning, probate and guardianship, VA benefits, real estate and Social Security disability. Call {PHONE}. Open Mon–Thu 9–5.')+header('index.html')+intro()+f'''
 <main id="main"><section class="hero"><canvas class="dapple big" aria-hidden="true"></canvas><div class="wrap hero-in"><div class="hero-copy">
-{kicker("2257 RIVERSIDE AVENUE · RIVERSIDE")}
+{kicker("ELDER LAW · ESTATE · MEDICAID · VA BENEFITS")}
 <h1><span class="sr">{sr}</span><span aria-hidden="true" class="h1v"><span class="w">Come through</span> <span class="w">the gate.</span> <em class="w">Let’s plan ahead,</em> <em class="w">together.</em></span></h1>
 <p class="lead">{LEAD}</p><div class="ctas">{btn_call('xl')}{btn_dir()}</div>{shingle()}</div>
 <div class="hero-prop">{gateframe()}</div></div></section>

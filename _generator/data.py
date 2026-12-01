@@ -29,7 +29,7 @@ AREAS=[
   'Estate planning can include early or transitional planning to help you and your family. It includes wills, trusts and advanced directives. We work closely with clients to help them find answers.',
   ['Early Estate Planning','Transitional Estate Planning','Wills, Trusts, Advanced Directives and Comprehensive Estate Planning','Special Needs and Disabilities Trusts']),
  ('medicaid','Medicaid Planning','Paying for nursing-home or long-term care',
-  'Medicaid planning and qualification is part of the elder law planning their website describes, along with Medicaid applications and appeals.',
+  'Elder law planning includes documents, Medicaid planning and qualification, VA Benefits planning and qualification and long term care planning.',
   ['Medicaid Planning and Qualifications','Medicaid Application and Appeals (fair hearing)']),
  ('probate','Probate & Guardianship','A loved one passed, or can’t manage on their own',
   'We know the loss of a loved one is hard. You will be treated with courtesy…',
@@ -38,10 +38,10 @@ AREAS=[
   'We work to help all veterans and their families receive the benefits they deserve.',
   ['Veteran Benefits and Qualifications','Veterans Benefits Appeals']),
  ('realestate','Real Estate','A property, closing or title question',
-  'Real estate closings, real estate litigation and clearing of title, eminent domain and investor representation.',
+  '…real estate closings, real estate litigation and clearing of title, eminent domain and investor representation.',
   ['Real Estate Litigation and Clearing of Title','Eminent Domain','Investor Representation']),
  ('ssd','Social Security Disability','I can’t work because of a disability',
-  'Social Security Disability is listed among the practice areas on their website.',
+  '…I have undertaken extensive research and study into the changes in Medicaid qualification, SSI and Social Security Disability qualifications, VA Benefits…',
   ['Social Security Disability']),
 ]
 # Their own VA list (veterans-services page)

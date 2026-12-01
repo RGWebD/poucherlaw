@@ -2,7 +2,7 @@
 .hero{position:relative;padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px);background:radial-gradient(120% 80% at 80% 10%,#fffaf0 0,#f6f0e2 45%,#efe7d6 100%);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:var(--boards);opacity:.9;pointer-events:none}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:var(--gravel),linear-gradient(180deg,transparent,#e4dccb);opacity:.55;pointer-events:none}
-.dapple.big{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5;mix-blend-mode:multiply}
+.dapple.big{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.38;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%);mask:linear-gradient(90deg,transparent 35%,#000 75%)}
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero-copy>*{min-width:0}
 .h1v .w{display:inline-block}

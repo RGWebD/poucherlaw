@@ -62,7 +62,7 @@ def sec_h(k,title,sub='',cls=''):
 SLIDES=[('gate-arch','The white gate at 2257 Riverside Avenue, with the sign “Law Office of Allen L. Poucher, Jr. PA” over the arched entry','THE WHITE GATE · 2257 RIVERSIDE AVE'),
         ('gate-drive','The office gate from the shell drive, between stucco pillars under the live oaks','UNDER THE LIVE OAKS · RIVERSIDE'),
         ('memorial-park','Memorial Park and the St. Johns River, down Riverside Avenue from the office','MEMORIAL PARK · ST. JOHNS RIVER')]
-def gateframe(slides=SLIDES,sign='LAW OFFICE OF<br>ALLEN L. POUCHER, JR. PA',hero=True,label='Photos of the office'):
+def gateframe(slides=SLIDES,sign='2257 RIVERSIDE AVE',hero=True,label='Photos of the office'):
     imgs=''
     for i,(f,alt,cap) in enumerate(slides):
         src=f'assets/img/{f}.webp'

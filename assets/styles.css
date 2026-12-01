@@ -89,7 +89,7 @@ p{margin:0 0 1em}
 .hero{position:relative;padding:clamp(40px,6vw,84px) 0 clamp(56px,7vw,96px);background:radial-gradient(120% 80% at 80% 10%,#fffaf0 0,#f6f0e2 45%,#efe7d6 100%);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:var(--boards);opacity:.9;pointer-events:none}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:var(--gravel),linear-gradient(180deg,transparent,#e4dccb);opacity:.55;pointer-events:none}
-.dapple.big{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5;mix-blend-mode:multiply}
+.dapple.big{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.38;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%);mask:linear-gradient(90deg,transparent 35%,#000 75%)}
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero-copy>*{min-width:0}
 .h1v .w{display:inline-block}
@@ -278,7 +278,8 @@ p{margin:0 0 1em}
 /* ---------- veterans ---------- */
 .bunting{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .bunt{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px 4px 14px 14px;padding:56px 22px 22px;box-shadow:0 14px 30px -24px rgba(19,35,63,.5)}
-.bunt-top{position:absolute;left:0;right:0;top:0;height:34px;background:repeating-linear-gradient(90deg,var(--navy) 0 33.3%,var(--cream) 33.3% 66.6%,var(--brick) 66.6% 100%);clip-path:polygon(0 0,100% 0,100% 55%,83.3% 100%,66.6% 55%,50% 100%,33.3% 55%,16.6% 100%,0 55%);opacity:.92}
+.bunt-top{position:absolute;left:0;right:0;top:0;height:30px;background:linear-gradient(180deg,var(--navy) 0 9px,transparent 9px),repeating-linear-gradient(90deg,var(--brick) 0 8px,#fff 8px 16px);-webkit-mask:linear-gradient(#000 0 9px,transparent 9px),radial-gradient(circle 21px at 50% 0,#000 98%,transparent 100%) 0 0/48px 30px repeat-x;mask:linear-gradient(#000 0 9px,transparent 9px),radial-gradient(circle 21px at 50% 0,#000 98%,transparent 100%) 0 0/48px 30px repeat-x;border-radius:4px 4px 0 0}
+.bunt-top::after{content:'';position:absolute;left:0;right:0;top:2px;height:5px;background:radial-gradient(circle 1.6px,#fff 95%,transparent) 0 0/14px 5px repeat-x}
 .bunt p{margin:0;font:1.2rem/1.3 var(--fd);color:var(--navy)}
 .va-close{font-size:1.08rem;max-width:46em}
 .mem-sec{background:var(--cream);background-image:var(--boards)}
@@ -286,7 +287,7 @@ p{margin:0 0 1em}
 .mem-flag svg{width:100%;height:auto}
 /* ---------- office ---------- */
 .story-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
-.story-grid .story{color:var(--ink)}
+.story-grid .story{color:var(--ink)}.story-grid .story footer{color:var(--goldt)}
 .barcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:999px 999px 18px 18px/160px 160px 18px 18px;padding:90px 28px 28px;box-shadow:0 26px 50px -34px rgba(19,35,63,.6),inset 0 0 0 6px #fff,inset 0 0 0 8px var(--gold)}
 .bc-seal{position:absolute;top:-34px;left:50%;margin-left:-44px;width:88px;height:88px;border-radius:50%;background:var(--navy);display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--gold)}
 .bc-seal img{width:64px;height:64px}
@@ -372,7 +373,11 @@ p{margin:0 0 1em}
  .map iframe{height:340px}
  .gf-sign{font-size:clamp(7px,2.3vw,11px);padding:4px 8px}
  .shingle{display:block}
+ .phero .gf{width:min(290px,76vw)}.phero{padding-top:18px}.phero .gf-plank{margin-top:18px}
  .intro .in-sign{font-size:clamp(9px,3vw,13px)}
+ .plank{font-size:.6rem;letter-spacing:.1em}.plank span{padding:8px 10px 7px}.plank span::before,.plank span::after{display:none}
+ .tb-hours{font-size:.74rem}
+ .demo.away{opacity:0;pointer-events:none;transform:translateY(10px)}.demo{transition:opacity .3s,transform .3s}
 }
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

@@ -22,7 +22,7 @@ const fmt=m=>{const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(
 function status(){const n=nowNY(),t=H[n.d];let open=false,s;
  if(t&&n.m>=t[0]&&n.m<t[1]){open=true;s=`Open now · until ${fmt(t[1])}`}
  else{let k=0,d=n.d;if(t&&n.m<t[0]){s=`Closed now · opens today at ${fmt(t[0])}`}else{for(k=1;k<8;k++){d=(n.d+k)%7;if(H[d])break}s=`Closed now · opens ${k===1?'tomorrow':DN[d]} at ${fmt(H[d][0])}`}}
- $$('[data-status],[data-status-long]').forEach(e=>e.textContent=s);$$('.status,.sh-status,.status-line').forEach(e=>e.classList.toggle('is-open',open));
+ $$('[data-status-long]').forEach(e=>e.textContent=s);$$('[data-status]').forEach(e=>e.textContent=s.replace(' now',''));$$('.status,.sh-status,.status-line').forEach(e=>e.classList.toggle('is-open',open));
  $$('.lan').forEach(l=>l.classList.toggle('today',+l.dataset.dow===n.d))}
 status();setInterval(status,60000);
 /* reveals */
@@ -57,7 +57,7 @@ const tl=$('.fp-boards');if(tl){const tabs=$$('[role=tab]',tl);
  tabs.forEach((t,k)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{let n=null;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=tabs[(k+1)%tabs.length];if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=tabs[(k-1+tabs.length)%tabs.length];if(e.key==='Home')n=tabs[0];if(e.key==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();sel(n,true)}}})}
 /* stepping stones + path line */
 const path=$('.path');if(path){const st=$$('.stone',path);
- const upd=()=>{const r=path.getBoundingClientRect(),vh=innerHeight;const q=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.25)));path.style.setProperty('--q',RM?1:q);
+ const upd=()=>{const r=path.getBoundingClientRect(),vh=innerHeight;const q=Math.max(0,Math.min(1,(vh*.9-r.top)/(vh*.55)));path.style.setProperty('--q',RM?1:q);
   st.forEach((s,k)=>{if(RM||s.getBoundingClientRect().top<vh*.8)s.classList.add('on')})};
  addEventListener('scroll',upd,{passive:true});upd()}
 /* scroll meter */
@@ -73,7 +73,7 @@ const cks=$$('[data-ck]');if(cks.length){let st={};try{st=JSON.parse(localStorag
  cks.forEach(c=>{c.checked=!!st[c.dataset.ck];c.onchange=()=>{st[c.dataset.ck]=c.checked;try{localStorage.setItem('pl_list',JSON.stringify(st))}catch(e){}cnt()}});cnt();
  const pr=$('[data-print]');if(pr)pr.onclick=()=>print();const cl=$('[data-ckclear]');if(cl)cl.onclick=()=>{cks.forEach(c=>c.checked=false);st={};try{localStorage.removeItem('pl_list')}catch(e){}cnt()}}
 /* demo pill */
-const dm=$('.demo button');if(dm)dm.onclick=()=>dm.parentElement.remove();
+const dm=$('.demo button');if(dm){dm.onclick=()=>dm.parentElement.remove();const dp=dm.parentElement;addEventListener('scroll',()=>dp.classList.toggle('away',scrollY>240),{passive:true})}
 /* easter egg: type GATE -> porch light */
 let buf='';addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;buf=(buf+(e.key||'')).slice(-4).toUpperCase();if(buf==='GATE'){buf='';
  const b=document.createElement('div');b.className='egg';b.setAttribute('role','status');b.innerHTML='<b>The porch light’s on.</b>The gate is open Monday to Thursday, 9 to 5 · (904) 389-2200';document.body.appendChild(b);
